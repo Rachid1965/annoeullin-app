@@ -88,6 +88,7 @@ footer a{color:var(--ink)}
 .chips button{font:500 14px Inter,sans-serif;border:1.5px solid var(--gold2);background:#fff;color:var(--ink);border-radius:22px;padding:9px 14px;cursor:pointer}
 .chips button.on{background:var(--navy);color:var(--gold);border-color:var(--navy)}
 .sub{font-size:13px;font-weight:600;text-align:center;margin:16px 0 8px;color:var(--ink)}
+.rass{font-size:12px;color:var(--gold);opacity:.95;margin-top:8px;line-height:1.4}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:var(--cream);padding:10px 16px;border-radius:20px;font-size:13.5px;z-index:60;display:none}
 </style>
 </head>
@@ -101,7 +102,7 @@ footer a{color:var(--ink)}
  <h1>Dites-nous ce que vous <em>aimez</em>,<br>on vous dit où, quand et comment y aller.</h1>
  <p>Spectacles, expos, ateliers, fêtes, sorties en famille… à Annœullin et tout près.</p>
  <div class="prof" id="profTags"></div>
- <button class="cta" id="instBtn" type="button" style="display:none;max-width:320px;margin:16px auto 0">📲 Installer l'appli sur mon téléphone</button>
+ <div id="instBox" style="display:none"><button class="cta" id="instBtn" type="button" style="max-width:320px;margin:16px auto 0">📲 Installer l'appli sur mon téléphone</button><div class="rass">Gratuit · sans inscription · sans publicité · aucune autorisation demandée · se supprime d'un geste</div></div>
 </div>
 
 <main>
@@ -144,6 +145,7 @@ footer a{color:var(--ink)}
 </div></div>
 <div class="ov" id="ovI"><div class="sheet">
  <h3>Installer <em>AnnoeullinInTheAir</em></h3>
+ <p style="color:var(--gold2);font-weight:600">Gratuit · sans inscription · sans publicité · aucune autorisation demandée · se supprime d'un geste</p>
  <p><b>iPhone (Safari)</b> : touchez le bouton Partager, puis « Sur l'écran d'accueil ».</p>
  <p><b>Android (Chrome)</b> : menu ⋮, puis « Ajouter à l'écran d'accueil », puis choisissez <b>« Installer »</b> (et non « Créer un raccourci »).</p>
  <button class="cta alt" type="button" onclick="document.getElementById('ovI').classList.remove('on')">Compris</button>
@@ -225,10 +227,10 @@ $('ok').onclick=()=>{prof=draft;store.set('prof',prof);$('ov').classList.remove(
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS'){e.preventDefault();t.open=true;t.scrollIntoView({behavior:'smooth'})}});
 $('btnProf').onclick=()=>openProf();
 $('inst').onclick=e=>{e.preventDefault();if(window._bip){window._bip.prompt();window._bip=null}else $('ovI').classList.add('on')};
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._bip=e;$('instBtn').style.display='block'});
-window.addEventListener('appinstalled',()=>{$('instBtn').style.display='none';window._bip=null});
-if(!matchMedia('(display-mode: standalone)').matches&&/iphone|ipad/i.test(navigator.userAgent))$('instBtn').style.display='block';
-$('instBtn').onclick=async()=>{if(window._bip){window._bip.prompt();try{await window._bip.userChoice}catch(e){}window._bip=null;$('instBtn').style.display='none'}else $('ovI').classList.add('on')};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._bip=e;$('instBox').style.display='block'});
+window.addEventListener('appinstalled',()=>{$('instBox').style.display='none';window._bip=null});
+if(!matchMedia('(display-mode: standalone)').matches&&/iphone|ipad/i.test(navigator.userAgent))$('instBox').style.display='block';
+$('instBtn').onclick=async()=>{if(window._bip){window._bip.prompt();try{await window._bip.userChoice}catch(e){}window._bip=null;$('instBox').style.display='none'}else $('ovI').classList.add('on')};
 // proposer
 $('f_d').min=today;
 $('fp').onsubmit=e=>{e.preventDefault();const v=id=>$(id).value.trim();
