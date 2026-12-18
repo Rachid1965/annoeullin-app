@@ -101,6 +101,7 @@ footer a{color:var(--ink)}
  <h1>Dites-nous ce que vous <em>aimez</em>,<br>on vous dit où, quand et comment y aller.</h1>
  <p>Spectacles, expos, ateliers, fêtes, sorties en famille… à Annœullin et tout près.</p>
  <div class="prof" id="profTags"></div>
+ <button class="cta" id="instBtn" type="button" style="display:none;max-width:320px;margin:16px auto 0">📲 Installer l'appli sur mon téléphone</button>
 </div>
 
 <main>
@@ -144,7 +145,7 @@ footer a{color:var(--ink)}
 <div class="ov" id="ovI"><div class="sheet">
  <h3>Installer <em>AnnoeullinInTheAir</em></h3>
  <p><b>iPhone (Safari)</b> : touchez le bouton Partager, puis « Sur l'écran d'accueil ».</p>
- <p><b>Android (Chrome)</b> : menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
+ <p><b>Android (Chrome)</b> : menu ⋮, puis « Ajouter à l'écran d'accueil », puis choisissez <b>« Installer »</b> (et non « Créer un raccourci »).</p>
  <button class="cta alt" type="button" onclick="document.getElementById('ovI').classList.remove('on')">Compris</button>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -224,7 +225,10 @@ $('ok').onclick=()=>{prof=draft;store.set('prof',prof);$('ov').classList.remove(
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS'){e.preventDefault();t.open=true;t.scrollIntoView({behavior:'smooth'})}});
 $('btnProf').onclick=()=>openProf();
 $('inst').onclick=e=>{e.preventDefault();if(window._bip){window._bip.prompt();window._bip=null}else $('ovI').classList.add('on')};
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._bip=e});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._bip=e;$('instBtn').style.display='block'});
+window.addEventListener('appinstalled',()=>{$('instBtn').style.display='none';window._bip=null});
+if(!matchMedia('(display-mode: standalone)').matches&&/iphone|ipad/i.test(navigator.userAgent))$('instBtn').style.display='block';
+$('instBtn').onclick=async()=>{if(window._bip){window._bip.prompt();try{await window._bip.userChoice}catch(e){}window._bip=null;$('instBtn').style.display='none'}else $('ovI').classList.add('on')};
 // proposer
 $('f_d').min=today;
 $('fp').onsubmit=e=>{e.preventDefault();const v=id=>$(id).value.trim();
@@ -243,7 +247,7 @@ async function load(){
 }
 load();
 if(!prof)setTimeout(()=>openProf(),400);
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(e=>console.warn('sw',e)));
 </script>
 </body>
 </html>
