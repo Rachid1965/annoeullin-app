@@ -403,7 +403,7 @@ $('fp').onsubmit=async e=>{e.preventDefault();const v=id=>$(id).value.trim();
  btn.disabled=false;btn.textContent=bt;
  try{window.goatcounter&&window.goatcounter.count({path:'proposition-'+CFG.key+(ok?'':'-secours'),title:'Proposition d\'événement',event:true})}catch(err){}
  const t=$('toast');t.textContent=ok?M[1]:M[2];t.style.display='block';setTimeout(()=>t.style.display='none',6500);
- if(ok){$('fp').reset()}else{location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)}};
+ if(ok){$('fp').reset();const d=$('proposer');if(d){d.open=false;d.scrollIntoView({block:'start',behavior:'smooth'})}}else{location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)}};
 // data
 async function load(){
  let j=null,aj=[];
@@ -461,7 +461,7 @@ $('fvp').onsubmit=async ev=>{ev.preventDefault();const x=X[L]||X.fr,n=$('vp_n').
  let ok=false;try{const r=await fetch(BREVO+'?isAjax=1',{method:'POST',body:fd});const j=await r.json();ok=!!(j&&j.success)}catch(e){}
  try{window.goatcounter&&window.goatcounter.count({path:'ventes-privees-'+CFG.key+(ok?'':'-secours'),title:'Ventes privées : inscription',event:true})}catch(e){}
  b.disabled=false;b.textContent=x.b;
- if(ok){done=n;try{localStorage.setItem('aac_vp',n)}catch(e){}$('fvp').style.display='none';$('vpI').textContent=x.ok.replace('{n}',n);$('vpC').textContent='✓';$('ventes').scrollIntoView({block:'start',behavior:'smooth'})}
+ if(ok){done=n;try{localStorage.setItem('aac_vp',n)}catch(e){}$('fvp').style.display='none';$('vpI').textContent=x.ok.replace('{n}',n);$('vpC').textContent='✓';const v=$('ventes');v.open=false;v.scrollIntoView({block:'start',behavior:'smooth'});const tt=$('toast');tt.textContent=x.ok.replace('{n}',n);tt.style.display='block';setTimeout(()=>tt.style.display='none',6500)}
  else{alert(x.ko);mail(n,m)}};
 try{const d=localStorage.getItem('aac_vp');if(d){done=d;$('fvp').style.display='none'}}catch(e){}
 const R=window.render;window.render=function(){R.apply(this,arguments);try{tx();if(done!==null)$('vpC').textContent='✓'}catch(e){}};tx()})();</script>
