@@ -105,7 +105,8 @@ footer a{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:var(--cream);padding:10px 16px;border-radius:20px;font-size:13.5px;z-index:60;display:none}
 html.installee #instFoot,html.installee #instBox{display:none!important}
 @media (display-mode: standalone){#instFoot,#instBox{display:none!important}}
-.qbox{display:flex;gap:8px;margin-top:12px}.qbox input{flex:1;font:16px Inter,sans-serif;padding:11px 14px;border:1px solid #d9ccad;border-radius:24px;background:#fff;color:var(--ink);min-width:0}.qbox button{border:none;background:transparent;font-size:18px;color:var(--muted);cursor:pointer;padding:0 6px}#q::-webkit-search-cancel-button{display:none}.qhint{font-size:13px;color:var(--muted);margin:8px 4px}
+.qbox{display:flex;gap:8px;margin-top:12px}.qbox input{flex:1;font:16px Inter,sans-serif;padding:11px 14px;border:1px solid #d9ccad;border-radius:24px;background:#fff;color:var(--ink);min-width:0}.qbox button{border:none;background:transparent;font-size:18px;color:var(--muted);cursor:pointer;padding:0 6px}#q::-webkit-search-cancel-button{display:none}#qN:empty{display:none}.qhint{font-size:13px;color:var(--muted);margin:8px 4px}
+details.sec.vp{border:2px solid var(--gold)}details.sec.vp>summary{background:linear-gradient(90deg,#fff6d6,#fff)}#fvp{padding:0 4px 6px}
 </style>
 </head>
 <body>
@@ -126,6 +127,12 @@ html.installee #instFoot,html.installee #instBox{display:none!important}
 <main>
  <details class="sec" id="chercher" translate="no" open><summary><span class="ic">🔎</span><span class="h" id="qH">Chercher</span><span class="c" id="qN"></span></summary><div class="body"><div class="qbox"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button type="button" id="qX" aria-label="Effacer">✕</button></div><div class="qhint" id="qHint"></div><div id="qR"></div></div></details>
 
+ <details class="sec vp" id="ventes" translate="no" open><summary><span class="ic">🛍️</span><span class="h" id="vpH">Ventes privées</span><span class="c" id="vpC">exclusif</span></summary><div class="body">
+  <p class="intro" id="vpI"></p>
+  <form id="fvp" autocomplete="on"><label for="vp_n" id="vpLn"></label><input id="vp_n" required maxlength="60" autocomplete="given-name">
+  <label for="vp_e" id="vpLe"></label><input id="vp_e" type="email" required maxlength="120" autocomplete="email">
+  <label class="chk"><input id="vp_k" type="checkbox" required> <span id="vpLk"></span></label>
+  <button class="cta" type="submit" id="vpB"></button><p class="note" id="vpNote"></p></form></div></details>
  <details class="sec" id="pour-vous" open><summary><span class="ic">💛</span><span class="h">Pour vous</span><span class="c" id="pvN"></span></summary><div class="body"><p class="intro">Selon vos envies, à Annœullin d'abord, puis à moins de 20 minutes.</p><div id="pv"></div></div></details>
  <details class="sec" id="agenda"><summary><span class="ic">📅</span><span class="h">Agenda d'Annœullin, jour par jour</span><span class="c" id="agN"></span></summary><div class="body"><div id="ag"></div></div></details>
  <details class="sec" id="expos"><summary><span class="ic">🖼️</span><span class="h">Expositions en cours</span><span class="c" id="exN"></span></summary><div class="body"><div id="ex"></div></div></details>
@@ -137,7 +144,7 @@ html.installee #instFoot,html.installee #instBox{display:none!important}
    <div class="row"><div><label for="f_d">Date *</label><input id="f_d" type="date" required></div><div><label for="f_h">Heure</label><input id="f_h" type="time"></div></div>
    <label for="f_e">Date de fin (si plusieurs jours)</label><input id="f_e" type="date">
    <label for="f_l">Lieu et adresse *</label><input id="f_l" required maxlength="160" placeholder="Ex. : Salle des fêtes, rue …, Annœullin">
-   <label for="f_c">Type</label><select id="f_c"><option value="spec">Spectacle, concert</option><option value="fete">Fête, marché, brocante</option><option value="atel">Atelier, conférence</option><option value="expo">Exposition</option><option value="sport">Sport</option><option value="cine">Cinéma</option></select>
+   <label for="f_c">Type</label><select id="f_c"><option value="spec">Spectacle, concert</option><option value="fete">Fête, marché, brocante</option><option value="atel">Atelier, conférence</option><option value="expo">Exposition</option><option value="sport">Sport</option><option value="cine">Cinéma</option><option value="vp">Ventes privées</option></select>
    <label for="f_p">Prix</label><input id="f_p" maxlength="80" placeholder="Ex. : gratuit, 5 €, 3 € pour les enfants">
    <label class="chk"><input id="f_k" type="checkbox"> Adapté aux enfants</label>
    <label for="f_x">Description</label><textarea id="f_x" maxlength="800" placeholder="Quelques lignes pour donner envie : programme, réservation, contact…"></textarea>
@@ -210,7 +217,7 @@ function mkDict(){const c=CFG.commune,de=CFG.de,a=CFG.a;const d={
  "Nom de l'événement *":["Event name *","Naam van het evenement *"],"Date *":["Date *","Datum *"],"Heure":["Time","Uur"],
  "Date de fin (si plusieurs jours)":["End date (if several days)","Einddatum (bij meerdere dagen)"],"Lieu et adresse *":["Venue and address *","Plaats en adres *"],
  "Type":["Type","Soort"],"Spectacle, concert":["Show, concert","Voorstelling, concert"],"Fête, marché, brocante":["Fair, market, flea market","Feest, markt, rommelmarkt"],
- "Atelier, conférence":["Workshop, talk","Workshop, lezing"],"Exposition":["Exhibition","Tentoonstelling"],"Sport":["Sport","Sport"],"Cinéma":["Cinema","Film"],
+ "Atelier, conférence":["Workshop, talk","Workshop, lezing"],"Ventes privées":["Private sales","Privéverkopen"],"Exposition":["Exhibition","Tentoonstelling"],"Sport":["Sport","Sport"],"Cinéma":["Cinema","Film"],
  "Prix":["Price","Prijs"],"Adapté aux enfants":["Suitable for children","Geschikt voor kinderen"],"Description":["Description","Beschrijving"],
  "Organisateur et contact *":["Organiser and contact *","Organisator en contact *"],"Envoyer ma proposition":["Send my suggestion","Mijn voorstel versturen"],
  "Votre messagerie s'ouvre avec la proposition déjà rédigée : il ne reste qu'à l'envoyer. Nous la publions après vérification, en général sous 48 heures. Vous pouvez aussi écrire directement à":["Your email app opens with the suggestion already written: just send it. We publish it after a check, usually within 48 hours. You can also write directly to","Uw e-mailprogramma opent met het voorstel al ingevuld: u hoeft het alleen te versturen. Wij publiceren het na controle, meestal binnen 48 uur. U kunt ook rechtstreeks schrijven naar"],
@@ -262,7 +269,7 @@ function mkDict(){const c=CFG.commune,de=CFG.de,a=CFG.a;const d={
  "Nom de l'événement *":["Name der Veranstaltung *","Nombre del evento *"],"Date *":["Datum *","Fecha *"],"Heure":["Uhrzeit","Hora"],
  "Date de fin (si plusieurs jours)":["Enddatum (bei mehreren Tagen)","Fecha de fin (si dura varios días)"],"Lieu et adresse *":["Ort und Adresse *","Lugar y dirección *"],
  "Type":["Art","Tipo"],"Spectacle, concert":["Aufführung, Konzert","Espectáculo, concierto"],"Fête, marché, brocante":["Fest, Markt, Flohmarkt","Fiesta, mercado, rastro"],
- "Atelier, conférence":["Workshop, Vortrag","Taller, conferencia"],"Exposition":["Ausstellung","Exposición"],"Sport":["Sport","Deporte"],"Cinéma":["Kino","Cine"],
+ "Atelier, conférence":["Workshop, Vortrag","Taller, conferencia"],"Ventes privées":["Private Verkäufe","Ventas privadas"],"Exposition":["Ausstellung","Exposición"],"Sport":["Sport","Deporte"],"Cinéma":["Kino","Cine"],
  "Prix":["Preis","Precio"],"Adapté aux enfants":["Für Kinder geeignet","Apto para niños"],"Description":["Beschreibung","Descripción"],
  "Organisateur et contact *":["Veranstalter und Kontakt *","Organizador y contacto *"],"Envoyer ma proposition":["Meinen Vorschlag senden","Enviar mi propuesta"],
  "Votre messagerie s'ouvre avec la proposition déjà rédigée : il ne reste qu'à l'envoyer. Nous la publions après vérification, en général sous 48 heures. Vous pouvez aussi écrire directement à":["Ihr E-Mail-Programm öffnet sich mit dem fertigen Vorschlag: Sie müssen ihn nur noch senden. Wir veröffentlichen ihn nach Prüfung, meist innerhalb von 48 Stunden. Sie können auch direkt schreiben an","Su correo se abre con la propuesta ya redactada: solo tiene que enviarla. La publicamos tras comprobarla, normalmente en 48 horas. También puede escribir directamente a"],
@@ -429,5 +436,17 @@ function run(){const x=TX[L]||TX.fr,qi=$('q');if(!qi)return;$('qH').textContent=
 let tm;document.addEventListener('input',ev=>{if(ev.target&&ev.target.id==='q'){clearTimeout(tm);tm=setTimeout(run,150)}});
 document.addEventListener('click',ev=>{if(ev.target&&ev.target.id==='qX'){$('q').value='';run();$('q').focus()}});
 const R=window.render;window.render=function(){R.apply(this,arguments);try{run()}catch(e){console.warn('recherche',e)}};try{run()}catch(e){}})();</script>
+<script>/* Ventes privées (Annœullin seulement) : inscription prénom + e-mail, envoyée par la messagerie de la personne vers CFG.email. Aucune donnée stockée par l'appli. */
+(function(){const X={fr:{h:'Ventes privées',c:'exclusif',i:"Pour l'instant, uniquement sur l'appli Annœullin… Cela vous intéresse ? Cliquez et inscrivez-vous : on vous prévient pour l'événement !",n:'Prénom *',e:'E-mail *',k:"J'accepte d'être prévenu(e) par e-mail des ventes privées. Désinscription à tout moment par simple réponse.",b:"Je m'inscris",o:"Votre messagerie s'ouvre avec l'inscription déjà rédigée : il ne reste qu'à l'envoyer. Votre prénom et votre e-mail servent uniquement à vous prévenir des ventes privées ; ils ne sont ni publiés ni transmis.",s:'Inscription ventes privées'},
+en:{h:'Private sales',c:'exclusive',i:"For now, only on the Annœullin app… Interested? Click and sign up: we'll let you know when it's on!",n:'First name *',e:'Email *',k:'I agree to be notified of private sales by email. Unsubscribe at any time by replying.',b:'Sign me up',o:'Your email app opens with the sign-up ready: just send it. Your first name and email are only used to notify you of private sales; they are never published or shared.',s:'Private sales sign-up'},
+nl:{h:'Privéverkopen',c:'exclusief',i:'Voorlopig alleen in de Annœullin-app… Interesse? Klik en schrijf u in: we laten het u weten!',n:'Voornaam *',e:'E-mail *',k:'Ik wil per e-mail op de hoogte gebracht worden van privéverkopen. Uitschrijven kan altijd met een antwoord.',b:'Inschrijven',o:'Uw e-mailprogramma opent met de inschrijving al ingevuld: u hoeft ze alleen te verzenden. Uw voornaam en e-mail dienen alleen om u te verwittigen; ze worden niet gepubliceerd of doorgegeven.',s:'Inschrijving privéverkopen'},
+de:{h:'Private Verkäufe',c:'exklusiv',i:'Vorerst nur in der Annœullin-App… Interesse? Klicken und anmelden: Wir sagen Ihnen Bescheid!',n:'Vorname *',e:'E-Mail *',k:'Ich möchte per E-Mail über private Verkäufe informiert werden. Abmeldung jederzeit per Antwort.',b:'Anmelden',o:'Ihr E-Mail-Programm öffnet sich mit der fertigen Anmeldung: nur noch absenden. Vorname und E-Mail dienen nur der Benachrichtigung; sie werden weder veröffentlicht noch weitergegeben.',s:'Anmeldung private Verkäufe'},
+es:{h:'Ventas privadas',c:'exclusivo',i:'De momento, solo en la app de Annœullin… ¿Le interesa? Haga clic e inscríbase: ¡le avisamos del evento!',n:'Nombre *',e:'Correo electrónico *',k:'Acepto recibir por correo avisos de ventas privadas. Baja en cualquier momento respondiendo.',b:'Me inscribo',o:'Su correo se abre con la inscripción ya redactada: solo tiene que enviarla. Su nombre y correo solo sirven para avisarle; no se publican ni se comparten.',s:'Inscripción ventas privadas'}};
+function tx(){const x=X[L]||X.fr;[['vpH','h'],['vpC','c'],['vpI','i'],['vpLn','n'],['vpLe','e'],['vpLk','k'],['vpB','b'],['vpNote','o']].forEach(([id,k])=>{const el=$(id);if(el)el.textContent=x[k]})}
+$('fvp').onsubmit=ev=>{ev.preventDefault();const x=X[L]||X.fr,n=$('vp_n').value.trim(),m=$('vp_e').value.trim();
+ const body=['Prénom : '+n,'E-mail : '+m,'Langue : '+L,'Accord pour être prévenu(e) des ventes privées : oui','Inscrit(e) depuis '+CFG.app+' le '+new Date().toLocaleString('fr-FR')].join('\n');
+ try{window.goatcounter&&window.goatcounter.count({path:'ventes-privees-'+CFG.key,title:'Ventes privées : inscription',event:true})}catch(e){}
+ location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('['+CFG.app+'] '+x.s+' : '+n)+'&body='+encodeURIComponent(body)};
+const R=window.render;window.render=function(){R.apply(this,arguments);try{tx()}catch(e){}};tx()})();</script>
 </body>
 </html>
