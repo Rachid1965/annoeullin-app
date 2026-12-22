@@ -9,3 +9,7 @@ Adresse : https://annoeullin.metropoleintheair.com
 - `manifest.json`, `sw.js`, icônes : appli installable et hors connexion
 
 © Christophe Bey – MetropoleInTheAir. Tous droits réservés.
+
+## Droits
+
+© 2026 Christophe Bey – MetropoleInTheAir. Tous droits réservés, sauf données ouvertes et éléments de tiers : voir [LICENSE.md](LICENSE.md).
