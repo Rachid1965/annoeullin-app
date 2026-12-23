@@ -8,8 +8,8 @@ Adresse : https://annoeullin.metropoleintheair.com
 - `ajouts.json` : événements proposés par les habitants et validés
 - `manifest.json`, `sw.js`, icônes : appli installable et hors connexion
 
-© Christophe Bey – MetropoleInTheAir. Tous droits réservés.
+© MetropoleInTheAir. Tous droits réservés.
 
 ## Droits
 
-© 2026 Christophe Bey – MetropoleInTheAir. Tous droits réservés, sauf données ouvertes et éléments de tiers : voir [LICENSE.md](LICENSE.md).
+© 2026 MetropoleInTheAir. Tous droits réservés, sauf données ouvertes et éléments de tiers : voir [LICENSE.md](LICENSE.md).
