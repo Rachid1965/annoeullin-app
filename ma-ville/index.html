@@ -132,6 +132,7 @@ details.sec.vp{border:2px solid var(--gold)}details.sec.vp>summary{background:li
 <main>
  <details class="sec" id="chercher" translate="no" open><summary><span class="ic">🔎</span><span class="h" id="qH">Chercher</span><span class="c" id="qN"></span></summary><div class="body"><div class="qbox"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button type="button" id="qX" aria-label="Effacer">✕</button></div><div class="qhint" id="qHint"></div><div id="qR"></div></div></details>
 
+ <style>#ventes{display:none!important}</style>
  <details class="sec vp" id="ventes" translate="no" open><summary><span class="ic">🛍️</span><span class="h" id="vpH">Ventes privées</span><span class="c" id="vpC">exclusif</span></summary><div class="body">
   <p class="intro" id="vpI"></p>
   <form id="fvp" autocomplete="on"><label for="vp_n" id="vpLn"></label><input id="vp_n" required maxlength="60" autocomplete="given-name">
@@ -149,7 +150,7 @@ details.sec.vp{border:2px solid var(--gold)}details.sec.vp>summary{background:li
    <div class="row"><div><label for="f_d">Date *</label><input id="f_d" type="date" required></div><div><label for="f_h">Heure</label><input id="f_h" type="time"></div></div>
    <label for="f_e">Date de fin (si plusieurs jours)</label><input id="f_e" type="date">
    <label for="f_l">Lieu et adresse *</label><input id="f_l" required maxlength="160" placeholder="Ex. : Salle des fêtes, rue …, Annœullin">
-   <label for="f_c">Type</label><select id="f_c"><option value="spec">Spectacle, concert</option><option value="fete">Fête, marché, brocante</option><option value="atel">Atelier, conférence</option><option value="expo">Exposition</option><option value="sport">Sport</option><option value="cine">Cinéma</option><option value="vp">Ventes privées</option></select>
+   <label for="f_c">Type</label><select id="f_c"><option value="spec">Spectacle, concert</option><option value="fete">Fête, marché, brocante</option><option value="atel">Atelier, conférence</option><option value="expo">Exposition</option><option value="sport">Sport</option><option value="cine">Cinéma</option></select>
    <label for="f_p">Prix</label><input id="f_p" maxlength="80" placeholder="Ex. : gratuit, 5 €, 3 € pour les enfants">
    <label class="chk"><input id="f_k" type="checkbox"> Adapté aux enfants</label>
    <label for="f_x">Description</label><textarea id="f_x" maxlength="800" placeholder="Quelques lignes pour donner envie : programme, réservation, contact…"></textarea>
@@ -505,7 +506,7 @@ function show(){if(!A)return;if(document.querySelector('.ov.on:not(#ovA)')){setT
  const l=$('anL');if(A.lien){l.href=A.lien;l.textContent=pick(A.lien_texte)||'→';l.style.display='block'}else l.style.display='none';
  $('ovA').classList.add('on')}
 $('anOk').onclick=()=>{$('ovA').classList.remove('on');try{localStorage.setItem('aac_an_'+A.id,'1')}catch(e){}};
-fetch('https://app.metropoleintheair.com/data/annonces/'+CFG.key+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(a=>{if(!a||!a.actif||!a.id)return;const t=today;if(a.du&&t<a.du)return;if(a.au&&t>a.au)return;try{if(localStorage.getItem('aac_an_'+a.id))return}catch(e){}A=a;setTimeout(show,1200)}).catch(()=>{})})();</script>
+fetch('https://app.metropoleintheair.com/data/annonces/'+CFG.key+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(a=>{if(!a||!a.actif||!a.id||/^vp/.test(a.id))return;const t=today;if(a.du&&t<a.du)return;if(a.au&&t>a.au)return;try{if(localStorage.getItem('aac_an_'+a.id))return}catch(e){}A=a;setTimeout(show,1200)}).catch(()=>{})})();</script>
 
 <script>/* Note sous « Proposer » (5 langues) */(function(){const N={"fr": "Votre proposition nous est envoyée directement, sans ouvrir votre messagerie. Nous la publions après vérification, en général sous 48 heures. Vous pouvez aussi écrire à contact@metropoleintheair.com.", "en": "Your suggestion is sent to us directly, without opening your email app. We publish it after checking, usually within 48 hours. You can also write to contact@metropoleintheair.com.", "nl": "Uw voorstel wordt rechtstreeks naar ons verzonden, zonder uw e-mailprogramma te openen. We publiceren het na controle, meestal binnen 48 uur. U kunt ook schrijven naar contact@metropoleintheair.com.", "de": "Ihr Vorschlag wird direkt an uns gesendet, ohne Ihr E-Mail-Programm zu öffnen. Wir veröffentlichen ihn nach Prüfung, meist innerhalb von 48 Stunden. Sie können auch an contact@metropoleintheair.com schreiben.", "es": "Su propuesta nos llega directamente, sin abrir su correo. La publicamos tras verificarla, normalmente en 48 horas. También puede escribir a contact@metropoleintheair.com."};const n=document.getElementById('fpNote');if(!n)return;const f=()=>{n.textContent=N[L]||N.fr};const R=window.render;window.render=function(){R.apply(this,arguments);try{f()}catch(e){}};f()})();</script>
 <script src="recherche.js" defer></script>
@@ -542,6 +543,6 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
 <script src="https://app.metropoleintheair.com/data/sport/sport.js" defer></script>
 <script>(function(){var f="complete";try{var q=new URLSearchParams(location.search).get("formule");if(q==="ville"||q==="complete"){sessionStorage.setItem("mva_formule",q)}f=sessionStorage.getItem("mva_formule")||f}catch(e){}window.MV_FORMULE=f})()</script>
 <script src="notif.js?v=2" defer></script>
-<script src="maville.js?v=10" defer></script>
+<script src="maville.js?v=11" defer></script>
 </body>
 </html>
