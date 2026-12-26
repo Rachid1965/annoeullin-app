@@ -92,10 +92,10 @@ form .row{display:flex;gap:10px}form .row>div{flex:1}
 form .chk{display:flex;align-items:center;gap:8px;font-weight:500}
 form .chk input{width:auto}
 .note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
-footer{text-align:center;font-size:12px;color:var(--muted);padding:10px 18px 36px;line-height:1.6}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:2px 14px 8px;line-height:1.3}footer>div{margin:0 0 2px}#ftBtn{border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;cursor:pointer;padding:0}#ftDlg{max-width:520px;width:calc(100% - 32px);border:0;border-radius:14px;padding:18px 18px 14px;text-align:left;font-size:13px;line-height:1.5;color:var(--ink)}#ftDlg::backdrop{background:rgba(0,0,0,.45)}#ftDlg h4{margin:0 30px 8px 0;font-size:16px}#ftDlg>div{margin:0 0 6px}.ftX{position:absolute;top:10px;right:12px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--ink)}
 footer a{color:var(--ink)}
 .ov{position:fixed;inset:0;background:rgba(59,14,18,.72);z-index:50;display:none;align-items:flex-end;justify-content:center}
-.ov.on{display:flex}
+.ov.on{display:flex}#ov .sheet{position:relative}.ovX{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.06);color:var(--ink);font-size:18px;cursor:pointer;line-height:36px;padding:0}
 .sheet{background:var(--cream);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
 .sheet h3{font-family:Gelasio,serif;font-size:22px;font-weight:600;text-align:center}
 .sheet h3 em{color:var(--gold2)}
@@ -163,6 +163,10 @@ details.sec.vp{border:2px solid var(--gold)}details.sec.vp>summary{background:li
  <details class="sec" id="dormir" style="display:none" translate="no"><summary><span class="ic">🛏️</span><span class="h" id="drH">Où dormir</span><span class="c" id="drN"></span></summary><div class="body"><p class="intro" id="drI"></p><div id="dr"></div></div></details>
 </main>
 <footer>
+ <div class="ftL">Annoeullin<b>InTheAir</b> <span id="ftInd">de la famille</span> <a href="https://app.metropoleintheair.com/">MetropoleInTheAir</a></div>
+ <div class="ftL"><button type="button" id="ftBtn"><span>Infos et mentions</span></button></div>
+
+ <dialog id="ftDlg" aria-labelledby="ftTi"><button type="button" class="ftX" id="ftX" aria-label="Fermer">✕</button><h4 id="ftTi">Infos et mentions</h4>
  <div>Annoeullin<b>InTheAir</b> · une appli de la famille <a href="https://app.metropoleintheair.com/">MetropoleInTheAir</a></div>
  <div class="indep">Appli indépendante, non éditée par la Ville d'Annœullin.</div>
  <div id="maj"></div>
@@ -170,12 +174,15 @@ details.sec.vp{border:2px solid var(--gold)}details.sec.vp>summary{background:li
  <div>Photo de l'hôtel de ville : Velvet, <a href="https://commons.wikimedia.org/wiki/File:Annoeullin_mairie_pouillet.jpg">Wikimedia Commons</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> (couleurs modifiées).</div>
  <div>Beffroi : dessin original MetropoleInTheAir.</div>
  <!-- DROITS : mention à garder dans toute copie du modèle -->
- <div id="droits" style="margin-top:8px"><span translate="no">© 2026 MetropoleInTheAir.</span> <span>Reproduction interdite, sauf données ouvertes.</span> <a href="https://www.metropoleintheair.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a></div>
+ <div id="droits" style="margin-top:4px"><span translate="no">© 2026 MetropoleInTheAir.</span> <span>Reproduction interdite, sauf données ouvertes.</span> <a href="https://www.metropoleintheair.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a></div>
  <script>(function(){var T={"fr":["Reproduction interdite, sauf données ouvertes.","Mentions légales"],"en":["Reproduction prohibited, except open data.","Legal notice"],"nl":["Overname verboden, behalve open data.","Juridische informatie"],"de":["Vervielfältigung untersagt, ausgenommen offene Daten.","Rechtliche Hinweise"],"es":["Prohibida la reproducción, salvo los datos abiertos.","Aviso legal"]},d=document.getElementById('droits');function f(){var l=String(document.documentElement.lang||'fr').slice(0,2),t=T[l]||T.fr;d.children[1].textContent=t[0];d.children[2].textContent=t[1];d.children[2].href='https://www.metropoleintheair.com/mentions-legales'+(l==='fr'?'':'?lang='+l)}f();new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})()</script>
  <!-- /DROITS -->
- <div id="instFoot" style="margin-top:8px"><a href="#" id="inst">Installer l'appli sur mon téléphone</a></div><script>/* Appli installée : on masque les invitations à l'installer */try{if(navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(d){return matchMedia('(display-mode: '+d+')').matches})){document.documentElement.classList.add('installee')}}catch(e){}</script>
+ </dialog>
+ <div style="margin-top:2px"><span id="instFoot"><a href="#" id="inst">Installer l'appli sur mon téléphone</a> · </span><a id="itaAaF" href="https://app.metropoleintheair.com/accessibilite/?app=annoeullin&amp;l=fr" target="_blank" rel="noopener">Accessibilité</a></div><script>/* Appli installée : on masque les invitations à l'installer */try{if(navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(d){return matchMedia('(display-mode: '+d+')').matches})){document.documentElement.classList.add('installee')}}catch(e){}</script>
+<script>(function(){var T={"fr": ["de la famille", "Infos et mentions", "Fermer"], "en": ["part of the", "Info and legal", "Close"], "nl": ["uit de familie", "Info en juridisch", "Sluiten"], "de": ["aus der Familie", "Infos und Impressum", "Schließen"], "es": ["de la familia", "Información y avisos", "Cerrar"]},d=document.getElementById("ftDlg");function f(){var l=String(document.documentElement.lang||"fr").slice(0,2),t=T[l]||T.fr;document.getElementById("ftInd").textContent=t[0];document.querySelector("#ftBtn span").textContent=t[1];document.getElementById("ftTi").textContent=t[1];document.getElementById("ftX").setAttribute("aria-label",t[2])}f();new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});document.getElementById("ftBtn").onclick=function(){if(d.showModal)d.showModal();else d.setAttribute("open","")};document.getElementById("ftX").onclick=function(){d.close?d.close():d.removeAttribute("open")};d.addEventListener("click",function(e){if(e.target===d)d.close()})})()</script>
 </footer>
 <div class="ov" id="ov"><div class="sheet">
+ <button type="button" class="ovX" id="ovX" aria-label="Fermer">✕</button>
  <h3>Qu'est-ce qui vous fait <em>sortir</em> ?</h3>
  <p>Choisissez vos envies : votre sélection « Pour vous » s'adapte. Vous pourrez changer à tout moment.</p>
  <div class="cpt" translate="no"></div>
@@ -418,6 +425,8 @@ function openProf(keep){if(!keep)draft=JSON.parse(JSON.stringify(prof||{t:[],who
 $('ok').onclick=()=>{prof=draft;store.set('prof',prof);$('ov').classList.remove('on');render();if(prof.eat)$('manger').open=true;$('pour-vous').open=true;$('pour-vous').scrollIntoView({behavior:'smooth'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS'){e.preventDefault();t.open=true;t.scrollIntoView({behavior:'smooth'})}});
 $('btnProf').onclick=()=>openProf();
+function closeProf(){$('ov').classList.remove('on');store.set('profVu',1)}
+$('ovX').onclick=closeProf;$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeProf()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))closeProf()});
 $('inst').onclick=e=>{e.preventDefault();if(window._bip){window._bip.prompt();window._bip=null}else $('ovI').classList.add('on')};
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._bip=e;$('instBox').style.display='block'});
 window.addEventListener('appinstalled',()=>{$('instBox').style.display='none';window._bip=null});
@@ -450,7 +459,7 @@ async function load(){
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 trStatic();
 load();
-if(!prof)setTimeout(()=>openProf(),400);
+if(!prof&&!store.get('profVu',0))setTimeout(()=>openProf(),400);
 if('serviceWorker' in navigator){/* Mise à jour automatique : vérifie une nouvelle version à chaque retour sur l'appli et recharge la page quand elle est installée (sauf pendant une saisie). */
  const had=!!navigator.serviceWorker.controller;let rel=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rel)return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;rel=true;location.reload()});
@@ -545,7 +554,17 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
 <script>(function(){var f="complete";try{var q=new URLSearchParams(location.search).get("formule");if(q==="ville"||q==="complete"){sessionStorage.setItem("mva_formule",q)}f=sessionStorage.getItem("mva_formule")||f}catch(e){}window.MV_FORMULE=f})()</script>
 <script>window.ITA_A11Y={app:"annoeullin",nom:"AnnoeullinInTheAir – Ma ville"}</script>
 <script src="https://app.metropoleintheair.com/data/a11y/a11y.js?v=2" defer></script>
-<script src="notif.js?v=2" defer></script>
-<script src="maville.js?v=16" defer></script>
+<script src="maville.js?v=19" defer></script>
+<script src="notif.js?v=3" defer></script>
+<script>/* Base commune InTheAir : une seule rubrique ouverte à la fois, et tout se referme quand on remonte en haut de la page (page courte, lecture concentrée). */
+(function(){var KEEP={chercher:1},busy=false;
+function secs(){return [].slice.call(document.querySelectorAll('main>details.sec'))}
+function sticky(){var b=0;[].slice.call(document.querySelectorAll('body *')).slice(0,60).forEach(function(e){var s=getComputedStyle(e);if(s.position==='sticky'||s.position==='fixed'){var r=e.getBoundingClientRect();if(r.top<=1&&r.height<200&&r.bottom>b)b=r.bottom}});return b}
+document.addEventListener('toggle',function(e){var d=e.target;if(busy||!d.open||!d.matches||!d.matches('main>details.sec')||KEEP[d.id])return;
+ busy=true;secs().forEach(function(x){if(x!==d&&x.open&&!KEEP[x.id])x.open=false});busy=false;
+ requestAnimationFrame(function(){var r=d.getBoundingClientRect(),o=sticky()+6;if(r.top<o||r.top>innerHeight*.6)window.scrollBy({top:r.top-o,behavior:'smooth'})})},true);
+var haut=true;addEventListener('scroll',function(){var y=scrollY||document.documentElement.scrollTop;if(y<40&&!haut){haut=true;busy=true;secs().forEach(function(x){if(x.open&&!KEEP[x.id])x.open=false});busy=false}else if(y>200)haut=false},{passive:true});
+})();</script>
+
 </body>
 </html>
