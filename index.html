@@ -131,12 +131,6 @@ details.sec.vp{border:2px solid var(--gold)}details.sec.vp>summary{background:li
 <main>
  <details class="sec" id="chercher" translate="no" open><summary><span class="ic">🔎</span><span class="h" id="qH">Chercher</span><span class="c" id="qN"></span></summary><div class="body"><div class="qbox"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button type="button" id="qX" aria-label="Effacer">✕</button></div><div class="qhint" id="qHint"></div><div id="qR"></div></div></details>
 
- <details class="sec vp" id="ventes" translate="no" open><summary><span class="ic">🛍️</span><span class="h" id="vpH">Ventes privées</span><span class="c" id="vpC">exclusif</span></summary><div class="body">
-  <p class="intro" id="vpI"></p>
-  <form id="fvp" autocomplete="on"><label for="vp_n" id="vpLn"></label><input id="vp_n" required maxlength="60" autocomplete="given-name">
-  <label for="vp_e" id="vpLe"></label><input id="vp_e" type="email" required maxlength="120" autocomplete="email">
-  <label class="chk"><input id="vp_k" type="checkbox" required> <span id="vpLk"></span></label>
-  <button class="cta" type="submit" id="vpB"></button><p class="note" id="vpNote"></p></form></div></details>
  <details class="sec" id="pour-vous" open><summary><span class="ic">💛</span><span class="h">Pour vous</span><span class="c" id="pvN"></span></summary><div class="body"><p class="intro">Selon vos envies, à Annœullin d'abord, puis à moins de 20 minutes.</p><div id="pv"></div></div></details>
  <details class="sec" id="agenda"><summary><span class="ic">📅</span><span class="h">Agenda d'Annœullin, jour par jour</span><span class="c" id="agN"></span></summary><div class="body"><div id="ag"></div></div></details>
  <details class="sec" id="expos"><summary><span class="ic">🖼️</span><span class="h">Expositions en cours</span><span class="c" id="exN"></span></summary><div class="body"><div id="ex"></div></div></details>
@@ -159,6 +153,12 @@ details.sec.vp{border:2px solid var(--gold)}details.sec.vp>summary{background:li
  </div></details>
  <details class="sec" id="manger" style="display:none" translate="no"><summary><span class="ic">🍽️</span><span class="h" id="mgH">Où manger</span><span class="c" id="mgN"></span></summary><div class="body"><p class="intro" id="mgI"></p><div id="mg"></div></div></details>
  <details class="sec" id="dormir" style="display:none" translate="no"><summary><span class="ic">🛏️</span><span class="h" id="drH">Où dormir</span><span class="c" id="drN"></span></summary><div class="body"><p class="intro" id="drI"></p><div id="dr"></div></div></details>
+ <details class="sec vp" id="ventes" translate="no" open><summary><span class="ic">🛍️</span><span class="h" id="vpH">Ventes privées</span><span class="c" id="vpC">exclusif</span></summary><div class="body">
+  <p class="intro" id="vpI"></p>
+  <form id="fvp" autocomplete="on"><label for="vp_n" id="vpLn"></label><input id="vp_n" required maxlength="60" autocomplete="given-name">
+  <label for="vp_e" id="vpLe"></label><input id="vp_e" type="email" required maxlength="120" autocomplete="email">
+  <label class="chk"><input id="vp_k" type="checkbox" required> <span id="vpLk"></span></label>
+  <button class="cta" type="submit" id="vpB"></button><p class="note" id="vpNote"></p></form></div></details>
 </main>
 <footer>
  <div class="ftL">Annoeullin<b>InTheAir</b> <span id="ftInd">de la famille</span> <a href="https://app.metropoleintheair.com/">MetropoleInTheAir</a></div>
