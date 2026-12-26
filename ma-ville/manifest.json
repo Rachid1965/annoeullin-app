@@ -5,7 +5,7 @@
  "lang": "fr",
  "start_url": "./?source=app",
  "scope": "./",
- "id": "./",
+ "id": "/ma-ville/",
  "display": "standalone",
  "background_color": "#a3121f",
  "theme_color": "#a3121f",
