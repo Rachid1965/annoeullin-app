@@ -554,17 +554,33 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
 <script>(function(){var f="complete";try{var q=new URLSearchParams(location.search).get("formule");if(q==="ville"||q==="complete"){sessionStorage.setItem("mva_formule",q)}f=sessionStorage.getItem("mva_formule")||f}catch(e){}window.MV_FORMULE=f})()</script>
 <script>window.ITA_A11Y={app:"annoeullin",nom:"AnnoeullinInTheAir – Ma ville"}</script>
 <script src="https://app.metropoleintheair.com/data/a11y/a11y.js?v=2" defer></script>
-<script src="maville.js?v=19" defer></script>
+<script src="maville.js?v=20" defer></script>
 <script src="notif.js?v=3" defer></script>
-<script>/* Base commune InTheAir : une seule rubrique ouverte à la fois, et tout se referme quand on remonte en haut de la page (page courte, lecture concentrée). */
+<script>/* Base commune InTheAir : une seule rubrique ouverte à la fois, à tous les niveaux (rubriques, sous-rubriques, mois, jours), et tout se referme quand on remonte en haut de la page. */
 (function(){var KEEP={chercher:1},busy=false;
-function secs(){return [].slice.call(document.querySelectorAll('main>details.sec'))}
+function secs(){return [].slice.call(document.querySelectorAll('main details[open]'))}
 function sticky(){var b=0;[].slice.call(document.querySelectorAll('body *')).slice(0,60).forEach(function(e){var s=getComputedStyle(e);if(s.position==='sticky'||s.position==='fixed'){var r=e.getBoundingClientRect();if(r.top<=1&&r.height<200&&r.bottom>b)b=r.bottom}});return b}
-document.addEventListener('toggle',function(e){var d=e.target;if(busy||!d.open||!d.matches||!d.matches('main>details.sec')||KEEP[d.id])return;
- busy=true;secs().forEach(function(x){if(x!==d&&x.open&&!KEEP[x.id])x.open=false});busy=false;
- requestAnimationFrame(function(){var r=d.getBoundingClientRect(),o=sticky()+6;if(r.top<o||r.top>innerHeight*.6)window.scrollBy({top:r.top-o,behavior:'smooth'})})},true);
-var haut=true;addEventListener('scroll',function(){var y=scrollY||document.documentElement.scrollTop;if(y<40&&!haut){haut=true;busy=true;secs().forEach(function(x){if(x.open&&!KEEP[x.id])x.open=false});busy=false}else if(y>200)haut=false},{passive:true});
+document.addEventListener('toggle',function(e){var d=e.target;if(busy||!d.open||d.tagName!=='DETAILS'||KEEP[d.id]||!d.closest('main'))return;
+ busy=true;[].forEach.call(d.parentElement.children,function(x){if(x!==d&&x.tagName==='DETAILS'&&x.open&&!KEEP[x.id])x.open=false});busy=false;
+ if(d.matches('main>details.sec'))requestAnimationFrame(function(){var r=d.getBoundingClientRect(),o=sticky()+6;if(r.top<o||r.top>innerHeight*.6)window.scrollBy({top:r.top-o,behavior:'smooth'})})},true);
+function regle(){busy=true;var vus=[];[].forEach.call(document.querySelectorAll('main details[open]'),function(x){if(KEEP[x.id])return;var p=x.parentElement;if(vus.indexOf(p)>=0)x.open=false;else vus.push(p)});busy=false}regle();addEventListener('load',regle);
+var haut=true;addEventListener('scroll',function(){var y=scrollY||document.documentElement.scrollTop;if(y<40&&!haut){haut=true;busy=true;[].forEach.call(document.querySelectorAll('main>details.sec[open]'),function(x){if(!KEEP[x.id])x.open=false});busy=false}else if(y>200)haut=false},{passive:true});
 })();</script>
+
+<script>/* Base commune InTheAir : petits doigts jaunes animés sur les endroits à toucher (rubriques fermées, boutons « Ma ville », « Mes envies »). */
+(function(){var c=document.createElement('style');c.textContent=
+ 'main>details.sec>summary,.mvT button,#btnProf{position:relative}'+
+ '.itaDp{position:absolute;right:8px;bottom:-5px;z-index:3;pointer-events:none;width:18px;height:18px}'+
+ '.itaDp .d{position:absolute;left:0;top:0;font-size:16px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));animation:itaTp 1.8s ease-in-out infinite;transform-origin:50% 0}'+
+ '.itaDp .r{position:absolute;left:3px;top:-4px;width:11px;height:11px;border-radius:50%;border:2px solid #e9c46a;opacity:0;animation:itaRg 1.8s ease-out infinite}'+
+ '.mvT button>.itaDp{right:3px;bottom:1px}#btnProf>.itaDp{right:-4px;bottom:-8px}'+
+ 'main>details.sec[open]>summary>.itaDp{display:none}'+
+ '@keyframes itaTp{0%,100%{transform:translateY(0) rotate(-12deg)}45%{transform:translateY(-6px) rotate(-12deg)}55%{transform:translateY(-1px) scale(.9) rotate(-12deg)}}'+
+ '@keyframes itaRg{0%,50%{opacity:0;transform:scale(.4)}60%{opacity:.9}100%{opacity:0;transform:scale(1.8)}}'+
+ '@media(prefers-reduced-motion:reduce){.itaDp .d,.itaDp .r{animation:none}}';document.head.appendChild(c);
+var n=0;function poser(){[].forEach.call(document.querySelectorAll('main>details.sec>summary,.mvT button,#btnProf'),function(e){if(e.querySelector(':scope>.itaDp')||e.offsetParent===null)return;
+ var d=document.createElement('span');d.className='itaDp';d.setAttribute('aria-hidden','true');var t=(n++%6)*0.3;d.innerHTML='<span class="r" style="animation-delay:'+t+'s"></span><span class="d" style="animation-delay:'+t+'s">👆</span>';e.appendChild(d)})}
+poser();setInterval(poser,1500)})();</script>
 
 </body>
 </html>
