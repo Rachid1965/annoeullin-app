@@ -185,7 +185,7 @@ function openStop(s){curStop=s;var box=document.getElementById('mvDep');if(!box)
 var SRV=null,SCAT='',SPOS=null,SN=15,MAP=null,LAY=null;
 function loadSrv(){if(SRV){drawSrv();return}fetch(HUB+'/data/services/annoeullin.json').then(function(r){return r.ok?r.json():{lieux:[]}}).then(function(j){SRV=j.lieux||[];drawSrv()}).catch(function(){SRV=[];drawSrv()})}
 function keyOf(nom){try{if(!nom)return '';var n=norm(nom);for(var k in COMM)if(norm(COMM[k])===n)return k}catch(e){}return '?'}
-function okSrv(){return function(x){if(typeof window.itaOK!=='function')return true;if(window.itaOK('__test__'))return true;var k=keyOf(x[11]);return !!k&&k!=='?'&&window.itaOK(k)}}
+function okSrv(){return function(x){if(typeof window.itaOK!=='function')return true;if(window.itaOK('__test__'))return true;var k=keyOf(x[11]);return window.itaOK(k&&k!=='?'?k:x[11])}}
 function ctr(l){if(!l.length||!window.itaOK||window.itaOK('__test__'))return null;var a=0,b=0;l.forEach(function(x){a+=x[2];b+=x[3]});return [a/l.length,b/l.length]}
 function dist(a,b,c,d){var dx=(d-b)*111320*Math.cos(a*Math.PI/180),dy=(c-a)*110540;return Math.sqrt(dx*dx+dy*dy)}
 function oh(h){var i=ix(),D={Mo:['lun','Mon','ma','Mo','lun'],Tu:['mar','Tue','di','Di','mar'],We:['mer','Wed','wo','Mi','mié'],Th:['jeu','Thu','do','Do','jue'],Fr:['ven','Fri','vr','Fr','vie'],Sa:['sam','Sat','za','Sa','sáb'],Su:['dim','Sun','zo','So','dom'],PH:['fériés','holidays','feestdagen','Feiertage','festivos']};return String(h).replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g,function(m){return D[m][i]}).replace(/\boff\b/g,['fermé','closed','gesloten','geschlossen','cerrado'][i]).replace(/24\/7/,['24 h/24','24/7','24/7','24/7','24 h'][i]).replace(/;\s*/g,' · ')}
