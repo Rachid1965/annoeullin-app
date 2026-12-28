@@ -141,7 +141,7 @@ details.sec.vp{border:2px solid var(--gold)}details.sec.vp>summary{background:li
   <label for="vp_e" id="vpLe"></label><input id="vp_e" type="email" required maxlength="120" autocomplete="email">
   <label class="chk"><input id="vp_k" type="checkbox" required> <span id="vpLk"></span></label>
   <button class="cta" type="submit" id="vpB"></button><p class="note" id="vpNote"></p></form></div></details>
- <div id="zone" class="zone" role="group" aria-label="Où ?"></div>
+ <div id="zone" class="zone" role="group" aria-label="Où ?"></div><input type="hidden" id="ou" value="">
  <details class="sec" id="pour-vous" open><summary><span class="ic">💛</span><span class="h">Pour vous</span><span class="c" id="pvN"></span></summary><div class="body"><p class="intro">Selon vos envies, à Annœullin d'abord, puis à moins de 20 minutes.</p><div id="pv"></div></div></details>
  <details class="sec" id="agenda"><summary><span class="ic">📅</span><span class="h">Agenda d'Annœullin, jour par jour</span><span class="c" id="agN"></span></summary><div class="body"><div id="ag"></div></div></details>
  <details class="sec" id="expos"><summary><span class="ic">🖼️</span><span class="h">Expositions en cours</span><span class="c" id="exN"></span></summary><div class="body"><div id="ex"></div></div></details>
@@ -342,6 +342,9 @@ const ZNZ=s=>String(s||'').toLowerCase().replace(/œ/g,'oe').normalize('NFD').re
 const ZONES={pres:new Set(["Annœullin", "Allennes-les-Marais", "Aubers", "La Bassée", "Bauvin", "Camphin-en-Carembault", "Carnin", "Don", "Fournes-en-Weppes", "Fromelles", "Hantay", "Herlies", "Illies", "Le Maisnil", "Marquillies", "Ostricourt", "Phalempin", "Provin", "Radinghem-en-Weppes", "Sainghin-en-Weppes", "Salomé", "Wahagnies", "Wavrin", "Wicres"].map(ZNZ)),secteur:new Set(["Annœullin", "Allennes-les-Marais", "Aubers", "La Bassée", "Bauvin", "Camphin-en-Carembault", "Carnin", "Don", "Fournes-en-Weppes", "Fromelles", "Hantay", "Herlies", "Illies", "Le Maisnil", "Marquillies", "Ostricourt", "Phalempin", "Provin", "Radinghem-en-Weppes", "Sainghin-en-Weppes", "Salomé", "Wahagnies", "Wavrin", "Wicres", "Seclin", "Loos", "Emmerin", "Faches-Thumesnil", "Fretin", "Houplin-Ancoisne", "Lesquin", "Lezennes", "Noyelles-lès-Seclin", "Ronchin", "Templemars", "Vendeville", "Wattignies", "Haubourdin", "Beaucamps-Ligny", "Englos", "Ennetières-en-Weppes", "Erquinghem-le-Sec", "Escobecques", "Hallennes-lez-Haubourdin", "Santes", "Sequedin"].map(ZNZ))};
 let SCOPE=store.get('zone','pres');if(!['commune','pres','secteur','mel'].includes(SCOPE))SCOPE='pres';
 function inZone(e){if(e.key===CFG.key)return true;if(SCOPE==='commune')return false;if(SCOPE==='mel')return true;return ZONES[SCOPE].has(ZNZ(e.com))}
+function inZoneCom(n){const z=ZNZ(n);if(!z)return false;if(z===ZNZ(CFG.commune))return true;if(SCOPE==='commune')return false;if(SCOPE==='mel')return true;return ZONES[SCOPE].has(z)}
+/* Sport et loisirs, Services utiles : même zone (window.itaOK, lu par sport.js et maville.js) */
+window.itaOK=k=>{if(k==='__test__')return SCOPE==='mel';const n=(typeof COMM!=='undefined'&&COMM[k])||k;return k===CFG.key||inZoneCom(n)};
 let prof=store.get('prof',null), DATA={ev:[],pl:{},st:{},gen:''};
 const pad=n=>String(n).padStart(2,'0');
 const today=(()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())})();
@@ -403,7 +406,7 @@ const ZTX={fr:['Où ?','À Annœullin','Tout près','Dans le secteur','Toute la 
 function drawZone(up){const b=$('zone');if(!b)return;const x=ZTX[L]||ZTX.fr,K=['commune','pres','secteur','mel'],I=['📍','🚗','🗺️','🌆'],sv=SCOPE;
  const n=K.map(k=>{SCOPE=k;return up.filter(inZone).length});SCOPE=sv;
  b.innerHTML='<b>'+x[0]+'</b><div class="zb">'+K.map((k,i)=>'<button type="button" data-z="'+k+'" class="'+(k===SCOPE?'on':'')+'" aria-pressed="'+(k===SCOPE)+'">'+I[i]+' '+x[i+1]+'<small>'+n[i]+'</small></button>').join('')+'</div><p>'+x[5][K.indexOf(SCOPE)]+'</p>';
- b.querySelectorAll('button').forEach(e=>e.onclick=()=>{SCOPE=e.dataset.z;store.set('zone',SCOPE);render()})}
+ b.querySelectorAll('button').forEach(e=>e.onclick=()=>{SCOPE=e.dataset.z;store.set('zone',SCOPE);render();const o=document.getElementById('ou');if(o)o.value=SCOPE;const t=document.querySelector('.mvT button[data-p="srv"]');if(t&&t.classList.contains('on')){t.click();if(!t.classList.contains('on'))t.click()}})}
 function render(){
  const to14=addDays(today,14),to60=addDays(today,60),to10=addDays(today,10);
  const up=EVS.filter(e=>active(e,today,to60));
@@ -554,13 +557,17 @@ de:{m:'Essen gehen',d:'Übernachten',mi:'Unsere Auswahl für die Woche vom {du} 
 es:{m:'Dónde comer',d:'Dónde dormir',mi:'Nuestra selección de la semana del {du} al {au}: restaurantes de las guías (Michelin, Gault&Millau, Le Fooding) y direcciones que encantan a los clientes. En fiestas, llame antes de ir.',mi2:'Nuestra selección: restaurantes de las guías (Michelin, Gault&Millau, Le Fooding) y direcciones que encantan a los clientes.',di:'Nuestra selección del mes: hoteles y casas de huéspedes. ¿Es usted hotelero o anfitrión? Escríbanos: contact@metropoleintheair.com',go:'🧭 Cómo llegar',site:'🌐 Web'}};
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fd=d=>{try{return new Date(d+'T12:00').toLocaleDateString({fr:'fr-FR',en:'en-GB',nl:'nl-NL',de:'de-DE',es:'es-ES'}[L]||'fr-FR',{day:'numeric',month:'long'})}catch(x){return d}};
+const COMA=a=>{const p=String(a||'').split(',');return p[p.length-1].trim()};
+/* Zone « Où ? » : adresses de notre sélection dans la zone, plus celles du guide MetropoleInTheAir (Lille et communes voisines) quand la zone s'élargit */
+let GX=null;function gx(){if(GX)return Promise.resolve(GX);return Promise.all(['_restos_semaine','_hotels'].map(f=>fetch('https://app.metropoleintheair.com/data/guide/'+f+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(a=>{const cv=(o)=>{const c=(o&&o.lille&&o.lille.C)||{},Z=[];for(const k in c){const nm=(typeof COMM!=='undefined'&&COMM[k])||k;Z.push([nm,c[k].map(r=>({n:r[0],a:r[1]+', '+nm,d:{fr:r[2],en:r[3],nl:r[4],de:r[5],es:r[6]},lat:r[7],lon:r[8],gx:1}))])}return Z};GX={m:cv(a[0]),d:cv(a[1])};return GX})}
+function zoneZ(Z,extra){const seen=new Set(),out=[];const add=(zn,a)=>{const v=a.filter(r=>inZoneCom(COMA(r.a))&&!seen.has(r.n)&&(seen.add(r.n),1));if(v.length)out.push([zn,v])};(Z||[]).forEach(([zn,a])=>add(zn,a));if(SCOPE!=='commune'&&extra)extra.forEach(([zn,a])=>add(zn,a.slice(0,SCOPE==='mel'?6:4)));return out}
 function cards(Z,id,nid){const x=X[L]||X.fr;const t=new Date().toISOString().slice(0,10);let n=0;
  const h=Z.map(([zn,a])=>{const v=a.filter(r=>!r.des||r.des<=t);n+=v.length;if(!v.length)return'';return'<div class="zn">'+e(zn)+'</div>'+v.map(r=>{const map=typeof r.lat==='number'?`https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.n+', '+r.a)}`;
   return`<div class="card"><div class="n">${e(r.n)}</div><div class="m">${e(r.d[L]||r.d.fr)}</div><div class="m">📍 ${e(r.a)}</div><div class="acts"><a href="${map}" target="_blank" rel="noopener">${x.go}</a>${r.site?`<a href="${e(r.site)}" target="_blank" rel="noopener">${x.site}</a>`:''}</div></div>`}).join('')}).join('');
  $(id).innerHTML=h;$(nid).textContent=n||'';return n}
 function draw(){if(!S)return;try{const pv=$('pour-vous'),mg=$('manger');if(prof&&prof.eat){if(pv.nextElementSibling!==mg)pv.after(mg)}else if(mg.previousElementSibling===pv)$('dormir').before(mg)}catch(x){}const x=X[L]||X.fr,t=new Date().toISOString().slice(0,10);
- if(S.manger){const m=S.manger,n=cards(m.Z,'mg','mgN');$('manger').style.display=n?'':'none';$('mgH').textContent=x.m;$('mgI').textContent=(m.du&&m.au&&t>=m.du&&t<=m.au)?x.mi.replace('{du}',fd(m.du)).replace('{au}',fd(m.au)):x.mi2}
- if(S.dormir){const n=cards(S.dormir.Z,'dr','drN');$('dormir').style.display=n?'':'none';$('drH').textContent=x.d;$('drI').textContent=x.di}}
+ if(SCOPE!=='commune'&&!GX){gx().then(()=>draw())}if(S.manger){const m=S.manger,n=cards(zoneZ(m.Z,GX&&GX.m),'mg','mgN');$('manger').style.display=n?'':'none';$('mgH').textContent=x.m;$('mgI').textContent=(m.du&&m.au&&t>=m.du&&t<=m.au)?x.mi.replace('{du}',fd(m.du)).replace('{au}',fd(m.au)):x.mi2}
+ if(S.dormir||GX){const n=cards(zoneZ(S.dormir?S.dormir.Z:[],GX&&GX.d),'dr','drN');$('dormir').style.display=n?'':'none';$('drH').textContent=x.d;$('drI').textContent=x.di}}
 fetch('https://app.metropoleintheair.com/data/selection/'+CFG.key+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{S=j;const t=new Date().toISOString().slice(0,10);window.RESTOS=j&&j.manger?j.manger.Z.flatMap(z=>z[1]).filter(r=>typeof r.lat==='number'&&(!r.des||r.des<=t)):[];window.render()}).catch(()=>{});
 const R=window.render;window.render=function(){R.apply(this,arguments);try{draw()}catch(x){}};})();</script>
 <!-- PARTAGE : bouton « Partagez l'appli » sous les langues (20/12/2026, à garder dans toutes les applis) -->
