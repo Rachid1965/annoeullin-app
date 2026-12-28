@@ -1,7 +1,7 @@
 /* Démo « Ma ville » : la page en deux pavés.
    Pavé 1 « Annœullin » (toujours la commune seule) : Ma ville, Agenda, Ma ville durable, Associations.
    Pavé 2 « Sortir et découvrir » (suit le choix « Où ? ») : Où ?, Chercher, Pour vous, expos, Pas loin, manger, dormir, sport, proposer.
-   En mode visiteur, le pavé 2 passe en premier. */
+   Même ordre en mode visiteur : « Ma ville » reste en tête, avec le lien « J'habite ici ». */
 (function(){
 var P1=['maville','agenda','durable','assos'];
 var P2=['zone','ou','chercher','pour-vous','expos','pas-loin','manger','dormir','sport','proposer'];
@@ -18,7 +18,7 @@ function band(id,cls){var b=document.getElementById(id);if(!b){b=document.create
 var main,mo,B1=band('pave1','p1'),B2=band('pave2','p2');
 function textes(){var t=TX[lg()];if(B1.parentNode)B1.remove();B2.firstChild.textContent=t[2];B2.lastChild.textContent=t[3]}
 function voulu(){var a=[].concat(P1.map(function(i){return document.getElementById(i)})),b=[B2].concat(P2.map(function(i){return document.getElementById(i)}));
- var l=(window.MV_MODE==='visiteur')?b.concat(a):a.concat(b);return l.filter(function(x){return x&&(x===B2||x.parentNode===main)})}
+ var l=a.concat(b);return l.filter(function(x){return x&&(x===B2||x.parentNode===main)})}
 function ranger(){if(!main)return;var l=voulu(),kids=[].slice.call(main.children),ok=true,i;
  var cur=kids.filter(function(x){return l.indexOf(x)>=0});for(i=0;i<l.length;i++)if(cur[i]!==l[i]){ok=false;break}
  textes();var ch=document.getElementById('chercher'),cache=ch&&getComputedStyle(ch).display==='none';B2.style.display=cache?'none':'';var z=document.getElementById('zone');if(z&&cache)z.style.display='none';if(ok)return;if(mo)mo.disconnect();
