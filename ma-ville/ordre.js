@@ -1,0 +1,33 @@
+/* Démo « Ma ville » : la page en deux pavés.
+   Pavé 1 « Annœullin » (toujours la commune seule) : Ma ville, Agenda, Ma ville durable, Associations.
+   Pavé 2 « Sortir et découvrir » (suit le choix « Où ? ») : Où ?, Chercher, Pour vous, expos, Pas loin, manger, dormir, sport, proposer.
+   En mode visiteur, le pavé 2 passe en premier. */
+(function(){
+var P1=['maville','agenda','durable','assos'];
+var P2=['zone','ou','chercher','pour-vous','expos','pas-loin','manger','dormir','sport','proposer'];
+var TX={fr:['🏛️ Annœullin, ma commune','Démarches, agenda de la mairie, environnement, associations.','🌍 Sortir et découvrir','À Annœullin et autour : choisissez jusqu\'où.'],
+en:['🏛️ Annœullin, my town','Services, town hall agenda, environment, clubs.','🌍 Go out and explore','In Annœullin and around: choose how far.'],
+nl:['🏛️ Annœullin, mijn gemeente','Diensten, agenda van het gemeentehuis, milieu, verenigingen.','🌍 Uitgaan en ontdekken','In Annœullin en omgeving: kies hoe ver.'],
+de:['🏛️ Annœullin, meine Gemeinde','Dienste, Termine des Rathauses, Umwelt, Vereine.','🌍 Ausgehen und entdecken','In Annœullin und Umgebung: wählen Sie, wie weit.'],
+es:['🏛️ Annœullin, mi municipio','Trámites, agenda del ayuntamiento, medio ambiente, asociaciones.','🌍 Salir y descubrir','En Annœullin y alrededores: elija hasta dónde.']};
+function lg(){var l=String(document.documentElement.lang||'fr').slice(0,2);return TX[l]?l:'fr'}
+var css=document.createElement('style');
+css.textContent='.pave{margin:22px 12px 6px;padding:12px 14px;border-radius:14px;background:var(--brand,#1f3a8a);color:#fff}.pave b{display:block;font-size:17px;line-height:1.25}.pave span{display:block;font-size:13px;opacity:.9;margin-top:3px}.pave.p2{background:#0f766e}';
+document.head.appendChild(css);
+function band(id,cls){var b=document.getElementById(id);if(!b){b=document.createElement('div');b.id=id;b.className='pave '+cls;b.setAttribute('translate','no');b.innerHTML='<b></b><span></span>'}return b}
+var main,mo,B1=band('pave1','p1'),B2=band('pave2','p2');
+function textes(){var t=TX[lg()];B1.firstChild.textContent=t[0];B1.lastChild.textContent=t[1];B2.firstChild.textContent=t[2];B2.lastChild.textContent=t[3]}
+function voulu(){var a=[B1].concat(P1.map(function(i){return document.getElementById(i)})),b=[B2].concat(P2.map(function(i){return document.getElementById(i)}));
+ var l=(window.MV_MODE==='visiteur')?b.concat(a):a.concat(b);return l.filter(function(x){return x&&(x===B1||x===B2||x.parentNode===main)})}
+function ranger(){if(!main)return;var l=voulu(),kids=[].slice.call(main.children),ok=true,i;
+ var cur=kids.filter(function(x){return l.indexOf(x)>=0});for(i=0;i<l.length;i++)if(cur[i]!==l[i]){ok=false;break}
+ textes();var ch=document.getElementById('chercher'),cache=ch&&getComputedStyle(ch).display==='none';B2.style.display=cache?'none':'';var z=document.getElementById('zone');if(z&&cache)z.style.display='none';if(ok)return;if(mo)mo.disconnect();
+ var ref=main.firstChild;for(i=0;i<l.length;i++){if(l[i]===ref)ref=ref.nextSibling;else main.insertBefore(l[i],ref)}
+ if(mo)mo.observe(main,{childList:true})}
+var tm;function plus_tard(){clearTimeout(tm);tm=setTimeout(ranger,30)}
+function go(){main=document.querySelector('main');if(!main)return;ranger();mo=new MutationObserver(plus_tard);mo.observe(main,{childList:true});
+ document.addEventListener('mvmode',plus_tard);
+ new MutationObserver(textes).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ addEventListener('load',ranger);setTimeout(ranger,1500);setTimeout(ranger,4000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
