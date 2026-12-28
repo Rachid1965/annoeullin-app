@@ -114,7 +114,7 @@ html.installee #instFoot,html.installee #instBox{display:none!important}
 .qbox{display:flex;gap:8px;margin-top:12px}.qbox input{flex:1;font:16px Inter,sans-serif;padding:11px 14px;border:1px solid #d9ccad;border-radius:24px;background:#fff;color:var(--ink);min-width:0}.qbox button{border:none;background:transparent;font-size:18px;color:var(--muted);cursor:pointer;padding:0 6px}#q::-webkit-search-cancel-button{display:none}#qN:empty{display:none}.qhint{font-size:13px;color:var(--muted);margin:8px 4px}
 details.sec.vp{border:2px solid var(--gold)}details.sec.vp>summary{background:linear-gradient(90deg,#fff6d6,#fff)}#fvp{padding:0 4px 6px}
 .zn{font:600 12px Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--navy2);margin:14px 2px 2px}
-</style>
+.zone{margin:12px 12px 4px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:14px}.zone b{display:block;font-size:14px;margin-bottom:6px}.zone .zb{display:flex;flex-wrap:wrap;gap:6px}.zone button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 11px;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--ink)}.zone button.on{background:var(--navy);color:#fff;border-color:transparent}.zone button small{font-weight:500;opacity:.8;margin-left:4px}.zone p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}</style>
 </head>
 <body>
 <header>
@@ -141,6 +141,7 @@ details.sec.vp{border:2px solid var(--gold)}details.sec.vp>summary{background:li
   <label for="vp_e" id="vpLe"></label><input id="vp_e" type="email" required maxlength="120" autocomplete="email">
   <label class="chk"><input id="vp_k" type="checkbox" required> <span id="vpLk"></span></label>
   <button class="cta" type="submit" id="vpB"></button><p class="note" id="vpNote"></p></form></div></details>
+ <div id="zone" class="zone" role="group" aria-label="Où ?"></div>
  <details class="sec" id="pour-vous" open><summary><span class="ic">💛</span><span class="h">Pour vous</span><span class="c" id="pvN"></span></summary><div class="body"><p class="intro">Selon vos envies, à Annœullin d'abord, puis à moins de 20 minutes.</p><div id="pv"></div></div></details>
  <details class="sec" id="agenda"><summary><span class="ic">📅</span><span class="h">Agenda d'Annœullin, jour par jour</span><span class="c" id="agN"></span></summary><div class="body"><div id="ag"></div></div></details>
  <details class="sec" id="expos"><summary><span class="ic">🖼️</span><span class="h">Expositions en cours</span><span class="c" id="exN"></span></summary><div class="body"><div id="ex"></div></div></details>
@@ -336,6 +337,11 @@ function trStatic(){const w=document.createTreeWalker(document.body,NodeFilter.S
  document.documentElement.lang=L;document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L))}
 function setLang(l){L=l;store.set('lang',l);try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}trStatic();render()}
 
+/* Zone « Où ? » (démo, 28/12/2026) : commune › tout près (canton) › secteur (zones de la MEL touchées par le canton) › toute la métropole */
+const ZNZ=s=>String(s||'').toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[^a-z0-9]/g,'');
+const ZONES={pres:new Set(["Annœullin", "Allennes-les-Marais", "Aubers", "La Bassée", "Bauvin", "Camphin-en-Carembault", "Carnin", "Don", "Fournes-en-Weppes", "Fromelles", "Hantay", "Herlies", "Illies", "Le Maisnil", "Marquillies", "Ostricourt", "Phalempin", "Provin", "Radinghem-en-Weppes", "Sainghin-en-Weppes", "Salomé", "Wahagnies", "Wavrin", "Wicres"].map(ZNZ)),secteur:new Set(["Annœullin", "Allennes-les-Marais", "Aubers", "La Bassée", "Bauvin", "Camphin-en-Carembault", "Carnin", "Don", "Fournes-en-Weppes", "Fromelles", "Hantay", "Herlies", "Illies", "Le Maisnil", "Marquillies", "Ostricourt", "Phalempin", "Provin", "Radinghem-en-Weppes", "Sainghin-en-Weppes", "Salomé", "Wahagnies", "Wavrin", "Wicres", "Seclin", "Loos", "Emmerin", "Faches-Thumesnil", "Fretin", "Houplin-Ancoisne", "Lesquin", "Lezennes", "Noyelles-lès-Seclin", "Ronchin", "Templemars", "Vendeville", "Wattignies", "Haubourdin", "Beaucamps-Ligny", "Englos", "Ennetières-en-Weppes", "Erquinghem-le-Sec", "Escobecques", "Hallennes-lez-Haubourdin", "Santes", "Sequedin"].map(ZNZ))};
+let SCOPE=store.get('zone','pres');if(!['commune','pres','secteur','mel'].includes(SCOPE))SCOPE='pres';
+function inZone(e){if(e.key===CFG.key)return true;if(SCOPE==='commune')return false;if(SCOPE==='mel')return true;return ZONES[SCOPE].has(ZNZ(e.com))}
 let prof=store.get('prof',null), DATA={ev:[],pl:{},st:{},gen:''};
 const pad=n=>String(n).padStart(2,'0');
 const today=(()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())})();
@@ -389,12 +395,21 @@ function AGD(keys,days){window.__AGD=days;if(!document.getElementById('agdCss'))
   return `<details class="day" data-m="${m}"><summary>📅 ${esc(lb.charAt(0).toUpperCase()+lb.slice(1))}<span class="c">${n}</span></summary><div class="in"><label class="jsel">${t[0]} <select onchange="AGM(this)"><option value="">${t[1]} · ${n}</option>${ds.map(d=>`<option value="${d}">${esc(fdate(d,true))} · ${days[d].length}</option>`).join('')}</select></label><div class="mres">${byType(ds.flatMap(d=>days[d]),true)}</div></div></details>`}).join('');
  return h}
 function AGM(s){const D=window.__AGD||{},m=s.closest('details').dataset.m,l=Object.keys(D).sort().filter(d=>d.slice(0,7)===m&&(!s.value||d===s.value)).flatMap(d=>D[d]);s.closest('.in').querySelector('.mres').innerHTML=byType(l,!s.value)}
+const ZTX={fr:['Où ?','À Annœullin','Tout près','Dans le secteur','Toute la métropole',['Seulement les rendez-vous d\'Annœullin.','Annœullin et les communes voisines (Don, Sainghin, Wavrin, Provin, Bauvin, Allennes…), à une dizaine de minutes.','Le sud de la métropole et les Weppes : Seclin, Loos, Haubourdin, La Bassée, Lesquin…','Toute la métropole lilloise, Lille comprise.']],
+ en:['Where?','In Annœullin','Close by','In the area','Whole metropolis',['Only events in Annœullin.','Annœullin and neighbouring towns, about ten minutes away.','The south of the metropolis and the Weppes: Seclin, Loos, Haubourdin, La Bassée…','The whole Lille metropolis, Lille included.']],
+ nl:['Waar?','In Annœullin','Vlakbij','In de streek','Hele metropool',['Alleen activiteiten in Annœullin.','Annœullin en buurgemeenten, op een tiental minuten.','Het zuiden van de metropool en de Weppes: Seclin, Loos, Haubourdin, La Bassée…','De hele metropool Rijsel, Rijsel inbegrepen.']],
+ de:['Wo?','In Annœullin','Ganz nah','In der Gegend','Ganze Metropole',['Nur Termine in Annœullin.','Annœullin und Nachbargemeinden, etwa zehn Minuten entfernt.','Der Süden der Metropole und die Weppes: Seclin, Loos, Haubourdin, La Bassée…','Die ganze Metropole Lille, Lille inbegriffen.']],
+ es:['¿Dónde?','En Annœullin','Muy cerca','En la zona','Toda la metrópoli',['Solo citas en Annœullin.','Annœullin y municipios vecinos, a unos diez minutos.','El sur de la metrópoli y los Weppes: Seclin, Loos, Haubourdin, La Bassée…','Toda la metrópoli de Lille, Lille incluida.']]};
+function drawZone(up){const b=$('zone');if(!b)return;const x=ZTX[L]||ZTX.fr,K=['commune','pres','secteur','mel'],I=['📍','🚗','🗺️','🌆'],sv=SCOPE;
+ const n=K.map(k=>{SCOPE=k;return up.filter(inZone).length});SCOPE=sv;
+ b.innerHTML='<b>'+x[0]+'</b><div class="zb">'+K.map((k,i)=>'<button type="button" data-z="'+k+'" class="'+(k===SCOPE?'on':'')+'" aria-pressed="'+(k===SCOPE)+'">'+I[i]+' '+x[i+1]+'<small>'+n[i]+'</small></button>').join('')+'</div><p>'+x[5][K.indexOf(SCOPE)]+'</p>';
+ b.querySelectorAll('button').forEach(e=>e.onclick=()=>{SCOPE=e.dataset.z;store.set('zone',SCOPE);render()})}
 function render(){
  const to14=addDays(today,14),to60=addDays(today,60),to10=addDays(today,10);
  const up=EVS.filter(e=>active(e,today,to60));
- cpt(up.filter(e=>e.key===CFG.key||e.dist<=NEAR_KM));
+ cpt(up.filter(inZone));drawZone(up);
  const ann=up.filter(e=>e.key===CFG.key).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
- const near=up.filter(e=>e.key!==CFG.key&&e.dist<=NEAR_KM);
+ const near=up.filter(e=>e.key!==CFG.key&&inZone(e));
  // Pour vous
  const pv=[...ann.filter(e=>active(e,today,to14)&&matches(e)),...near.filter(e=>active(e,today,addDays(today,7))&&matches(e)&&!(e.end&&e.end>e.d)).sort((a,b)=>a.d.localeCompare(b.d)||a.dist-b.dist)].slice(0,12);
  window.__PV=1;let html;try{html=byType(pv,true)}finally{window.__PV=0}
@@ -407,7 +422,7 @@ function render(){
   :`<div class="empty">${{fr:"Pas encore de rendez-vous annoncé pour les prochaines semaines. <a href='#proposer'>Proposez le vôtre</a> !",en:"No events announced yet for the coming weeks. <a href='#proposer'>Suggest yours</a>!",nl:"Nog geen activiteiten aangekondigd voor de komende weken. <a href='#proposer'>Stel de uwe voor</a>!",de:"Für die kommenden Wochen sind noch keine Termine angekündigt. <a href='#proposer'>Schlagen Sie Ihren vor</a>!",es:"Aún no hay eventos anunciados para las próximas semanas. <a href='#proposer'>¡Proponga el suyo</a>!"}[L]}</div>`;
  $('agN').textContent=CNT(ann.length,'rdv');
  // Expos
- const ex=up.filter(e=>e.type==='expo'&&(e.key===CFG.key||e.dist<=NEAR_KM)&&active(e,today,addDays(today,30))).sort((a,b)=>a.dist-b.dist||a.d.localeCompare(b.d));
+ const ex=up.filter(e=>e.type==='expo'&&inZone(e)&&active(e,today,addDays(today,30))).sort((a,b)=>a.dist-b.dist||a.d.localeCompare(b.d));
  const seen=new Set();const ex2=ex.filter(e=>{const k=e.t.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,10);
  $('ex').innerHTML=ex2.length?ex2.map(e=>card(e,EVS.indexOf(e),true)).join(''):'<div class="empty">'+({fr:'Aucune exposition repérée en ce moment.',en:'No exhibitions spotted at the moment.',nl:'Momenteel geen tentoonstellingen gevonden.',de:'Derzeit keine Ausstellungen gefunden.',es:'Ninguna exposición localizada por ahora.'}[L])+'</div>';$('exN').textContent=CNT(ex2.length,'expo');
  // Pas loin
@@ -489,7 +504,7 @@ function run(){const x=TX[L]||TX.fr,qi=$('q');if(!qi)return;$('qH').textContent=
  const q=N(qi.value).trim();$('qX').style.visibility=q?'visible':'hidden';
  if(q.length<2){$('qR').innerHTML='';$('qHint').textContent=q?x[2]:'';$('qN').textContent='';return}
  const ws=q.split(/\s+/).filter(Boolean),to=addDays(today,60);
- const seen=new Set(),r=EVS.filter(e=>active(e,today,to)&&(e.key===CFG.key||e.dist<=NEAR_KM)).filter(e=>{const s=txt(e);return ws.every(w=>s.includes(w))})
+ const seen=new Set(),r=EVS.filter(e=>active(e,today,to)&&inZone(e)).filter(e=>{const s=txt(e);return ws.every(w=>s.includes(w))})
   .sort((a,b)=>((a.end&&a.end>a.d&&a.d<today?today:a.d)+(a.h||'')).localeCompare((b.end&&b.end>b.d&&b.d<today?today:b.d)+(b.h||''))||(a.key===CFG.key?0:1)-(b.key===CFG.key?0:1)||a.dist-b.dist)
   .filter(e=>{const k=e.d+'|'+N(e.t);if(seen.has(k))return false;seen.add(k);return true});
  const sh=r.slice(0,40);$('qN').textContent=r.length+' '+(r.length>1?x[5]:x[4]);
