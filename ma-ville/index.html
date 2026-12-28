@@ -399,10 +399,10 @@ function AGD(keys,days){window.__AGD=days;if(!document.getElementById('agdCss'))
  return h}
 function AGM(s){const D=window.__AGD||{},m=s.closest('details').dataset.m,l=Object.keys(D).sort().filter(d=>d.slice(0,7)===m&&(!s.value||d===s.value)).flatMap(d=>D[d]);s.closest('.in').querySelector('.mres').innerHTML=byType(l,!s.value)}
 const ZTX={fr:['Où ?','Ville d\'Annœullin','Canton d\'Annœullin','Territoire Couronne Sud','Métropole (MEL)',['Seulement les rendez-vous d\'Annœullin.','Les 24 communes du canton d\'Annœullin : Don, Sainghin-en-Weppes, Wavrin, Provin, Bauvin, Allennes-les-Marais…','Le territoire Couronne Sud de la MEL : Seclin, Loos, Lesquin, Faches-Thumesnil, Ronchin, Wattignies…','Les 95 communes de la Métropole Européenne de Lille, Lille comprise.']],
- en:['Where?','Town of Annœullin','Annœullin canton','Couronne Sud area','Metropolis (MEL)',['Only events in Annœullin.','Annœullin and neighbouring towns, about ten minutes away.','The MEL’s Couronne Sud area: Seclin, Loos, Lesquin, Faches-Thumesnil, Ronchin…','The 95 towns of the Métropole Européenne de Lille, Lille included.']],
- nl:['Waar?','Gemeente Annœullin','Kanton Annœullin','Gebied Couronne Sud','Metropool (MEL)',['Alleen activiteiten in Annœullin.','Annœullin en buurgemeenten, op een tiental minuten.','Het MEL-gebied Couronne Sud: Seclin, Loos, Lesquin, Faches-Thumesnil, Ronchin…','De hele metropool Rijsel, Rijsel inbegrepen.']],
- de:['Wo?','Stadt Annœullin','Kanton Annœullin','Gebiet Couronne Sud','Metropole (MEL)',['Nur Termine in Annœullin.','Annœullin und Nachbargemeinden, etwa zehn Minuten entfernt.','Das MEL-Gebiet Couronne Sud: Seclin, Loos, Lesquin, Faches-Thumesnil, Ronchin…','Die ganze Metropole Lille, Lille inbegriffen.']],
- es:['¿Dónde?','Municipio de Annœullin','Cantón de Annœullin','Territorio Couronne Sud','Metrópoli (MEL)',['Solo citas en Annœullin.','Annœullin y municipios vecinos, a unos diez minutos.','El territorio Couronne Sud de la MEL: Seclin, Loos, Lesquin, Faches-Thumesnil, Ronchin…','Toda la metrópoli de Lille, Lille incluida.']]};
+ en:['Where?','Town of Annœullin','Annœullin canton','Couronne Sud area','Metropolis (MEL)',['Only events in Annœullin.','The 24 towns of the Annœullin canton: Don, Sainghin-en-Weppes, Wavrin, Provin, Bauvin, Allennes-les-Marais…','The MEL’s Couronne Sud area: Seclin, Loos, Lesquin, Faches-Thumesnil, Ronchin…','The 95 towns of the Métropole Européenne de Lille, Lille included.']],
+ nl:['Waar?','Gemeente Annœullin','Kanton Annœullin','Gebied Couronne Sud','Metropool (MEL)',['Alleen activiteiten in Annœullin.','De 24 gemeenten van het kanton Annœullin: Don, Sainghin-en-Weppes, Wavrin, Provin, Bauvin, Allennes-les-Marais…','Het MEL-gebied Couronne Sud: Seclin, Loos, Lesquin, Faches-Thumesnil, Ronchin…','De 95 gemeenten van de Métropole Européenne de Lille, Rijsel inbegrepen.']],
+ de:['Wo?','Stadt Annœullin','Kanton Annœullin','Gebiet Couronne Sud','Metropole (MEL)',['Nur Termine in Annœullin.','Die 24 Gemeinden des Kantons Annœullin: Don, Sainghin-en-Weppes, Wavrin, Provin, Bauvin, Allennes-les-Marais…','Das MEL-Gebiet Couronne Sud: Seclin, Loos, Lesquin, Faches-Thumesnil, Ronchin…','Die 95 Gemeinden der Métropole Européenne de Lille, Lille inbegriffen.']],
+ es:['¿Dónde?','Municipio de Annœullin','Cantón de Annœullin','Territorio Couronne Sud','Metrópoli (MEL)',['Solo citas en Annœullin.','Los 24 municipios del cantón de Annœullin: Don, Sainghin-en-Weppes, Wavrin, Provin, Bauvin, Allennes-les-Marais…','El territorio Couronne Sud de la MEL: Seclin, Loos, Lesquin, Faches-Thumesnil, Ronchin…','Los 95 municipios de la Métropole Européenne de Lille, Lille incluida.']]};
 function drawZone(up){const b=$('zone');if(!b)return;const x=ZTX[L]||ZTX.fr,K=['commune','pres','secteur','mel'],I=['📍','🚗','🗺️','🌆'],sv=SCOPE;
  const n=K.map(k=>{SCOPE=k;return up.filter(inZone).length});SCOPE=sv;
  b.innerHTML='<b>'+x[0]+'</b><div class="zb">'+K.map((k,i)=>'<button type="button" data-z="'+k+'" class="'+(k===SCOPE?'on':'')+'" aria-pressed="'+(k===SCOPE)+'">'+I[i]+' '+x[i+1]+'<small>'+n[i]+'</small></button>').join('')+'</div><p>'+x[5][K.indexOf(SCOPE)]+'</p>';
@@ -590,7 +590,7 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
 <script src="maville.js?v=24" defer></script>
 <script src="services.js?v=2" defer></script>
 <script src="perturb.js?v=2" defer></script>
-<script src="assos.js?v=1" defer></script>
+<script src="assos.js?v=2" defer></script>
 <script src="notif.js?v=3" defer></script>
 <script src="ordre.js?v=8" defer></script>
 <script>/* Base commune InTheAir : une seule rubrique ouverte à la fois, à tous les niveaux (rubriques, sous-rubriques, mois, jours), et tout se referme quand on remonte en haut de la page. */
