@@ -12,7 +12,7 @@ de:['🏛️ Annœullin, meine Gemeinde','Dienste, Termine des Rathauses, Umwelt
 es:['🏛️ Annœullin, mi municipio','Trámites, agenda del ayuntamiento, medio ambiente, asociaciones.','🌍 Salir y descubrir','En Annœullin y alrededores: elija hasta dónde.']};
 function lg(){var l=String(document.documentElement.lang||'fr').slice(0,2);return TX[l]?l:'fr'}
 var css=document.createElement('style');
-css.textContent='.pave{margin:22px 12px 6px;padding:12px 14px;border-radius:14px;background:var(--brand,#1f3a8a);color:#fff}.pave b{display:block;font-size:17px;line-height:1.25}.pave span{display:block;font-size:13px;opacity:.9;margin-top:3px}.pave.p2{background:#0f766e}';
+css.textContent='.pave{margin:12px 12px 4px;padding:8px 14px;border-radius:14px;background:var(--brand,#1f3a8a);color:#fff}.pave b{display:block;font-size:17px;line-height:1.25}.pave span{display:block;font-size:13px;opacity:.9;margin-top:3px}.pave.p2{background:#0f766e}main>details.sec{margin-top:8px!important;margin-bottom:8px!important}.hero .langs{margin-bottom:6px!important}#itaShr{margin-bottom:4px!important}.hero #profTags:empty{display:none!important}.hero{padding-bottom:8px!important}footer{font-size:10.5px!important}';
 document.head.appendChild(css);
 function band(id,cls){var b=document.getElementById(id);if(!b){b=document.createElement('div');b.id=id;b.className='pave '+cls;b.setAttribute('translate','no');b.innerHTML='<b></b><span></span>'}return b}
 var main,mo,B1=band('pave1','p1'),B2=band('pave2','p2');
@@ -25,7 +25,8 @@ function ranger(){if(!main)return;var l=voulu(),kids=[].slice.call(main.children
  var ref=main.firstChild;for(i=0;i<l.length;i++){if(l[i]===ref)ref=ref.nextSibling;else main.insertBefore(l[i],ref)}
  if(mo)mo.observe(main,{childList:true})}
 var tm;function plus_tard(){clearTimeout(tm);tm=setTimeout(ranger,30)}
-function go(){main=document.querySelector('main');if(!main)return;ranger();mo=new MutationObserver(plus_tard);mo.observe(main,{childList:true});
+function pied(){var b=document.getElementById('ftBtn'),a=document.getElementById('itaAaF');if(!b||!a||a.parentNode===b.parentNode)return;b.parentNode.appendChild(document.createTextNode(' · '));b.parentNode.appendChild(a);var sp=document.getElementById('instFoot');if(sp&&sp.lastChild&&sp.lastChild.nodeType===3)sp.lastChild.textContent='';}
+function go(){pied();main=document.querySelector('main');if(!main)return;ranger();mo=new MutationObserver(plus_tard);mo.observe(main,{childList:true});
  document.addEventListener('mvmode',plus_tard);
  new MutationObserver(textes).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  addEventListener('load',ranger);setTimeout(ranger,1500);setTimeout(ranger,4000)}
